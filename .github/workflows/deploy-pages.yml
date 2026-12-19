@@ -24,9 +24,9 @@ jobs:
           sudo apt-get install -y librsvg2-bin
           mkdir -p dist/app-icons
           cp index.html sung-solution-logo.svg CNAME manifest.webmanifest dist/
-          rsvg-convert -w 180 -h 180 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-180.png
-          rsvg-convert -w 192 -h 192 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-192.png
-          rsvg-convert -w 512 -h 512 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-512.png
+          rsvg-convert -w 180 -h 180 app-icons/sungsolution.svg -o dist/sungsolution-180.png
+          rsvg-convert -w 192 -h 192 app-icons/sungsolution.svg -o dist/sungsolution-192.png
+          rsvg-convert -w 512 -h 512 app-icons/sungsolution.svg -o dist/sungsolution-512.png
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
