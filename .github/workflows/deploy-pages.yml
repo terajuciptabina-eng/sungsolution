@@ -1,0 +1,41 @@
+name: Deploy SunG Solution to GitHub Pages
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+        with:
+          enablement: true
+      - name: Build static site and app icons
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y librsvg2-bin
+          mkdir -p dist/app-icons
+          cp index.html sung-solution-logo.svg CNAME manifest.webmanifest dist/
+          rsvg-convert -w 180 -h 180 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-180.png
+          rsvg-convert -w 192 -h 192 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-192.png
+          rsvg-convert -w 512 -h 512 app-icons/sungsolution.svg -o dist/app-icons/sungsolution-512.png
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
